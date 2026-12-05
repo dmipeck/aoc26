@@ -7,11 +7,25 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
 
-  - repo: https://github.com/dnephin/pre-commit-golang
-    rev: v0.5.1
+  # Local hooks: the dnephin golang hooks run `go list`/`go vet` from the repo
+  # root, which fails here because the module has no packages at the top level.
+  - repo: local
     hooks:
       - id: go-fmt
-        args: [-w]
-      - id: go-vet
+        name: go fmt
+        entry: gofmt -l -w
+        language: system
+        files: \.go$
+        types: [go]
       - id: go-imports
-        args: [-w]
+        name: go imports
+        entry: goimports -l -w
+        language: system
+        files: \.go$
+        types: [go]
+      - id: go-vet
+        name: go vet
+        entry: go vet ./...
+        language: system
+        files: (\.go$|^go\.mod$)
+        pass_filenames: false

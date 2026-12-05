@@ -28,6 +28,7 @@
           go_1_26
           gopls
           go-tools
+          gotools
           delve
           golangci-lint
           pre-commit
