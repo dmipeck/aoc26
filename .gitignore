@@ -1,0 +1,32 @@
+# direnv
+
+/.direnv
+/.envrc
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Nix
+result/
+result-*
+
+# OS
+.DS_Store
+Thumbs.db
